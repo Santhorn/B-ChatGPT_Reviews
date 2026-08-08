@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT Reviews Dashboard (D3.js)</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 25px;
+        }
+        .charts-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 18px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e1e8ed;
+        }
+        .card h2 {
+            font-size: 15px;
+            color: #34495e;
+            margin-top: 0;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+        }
+        .legend {
+            font-size: 12px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .legend-box {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ChatGPT User Satisfaction & Behavior Insights</h1>
+        <p class="subtitle">Track B: Integrated 3-Chart Analysis of 196,727 ChatGPT Reviews (D3.js Visualizations)</p>
+
+        <!-- Top Row: Chart 1 & Chart 2 -->
+        <div class="charts-row">
+            <div class="card">
+                <h2>1. Rating Distribution (1-5 Stars)</h2>
+                <div id="rating-bar-chart"></div>
+            </div>
+
+            <div class="card">
+                <h2>2. Monthly Review Volume & Low-Rating Trend</h2>
+                <div id="monthly-line-chart"></div>
+                <div class="legend">
+                    <span><div class="legend-box" style="background: #3498db;"></div> Total Reviews</span>
+                    <span><div class="legend-box" style="background: #e74c3c;"></div> Low Ratings (1-2 Stars)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row: Chart 3 (Scatter / Bubble Plot) -->
+        <div class="charts-row">
+            <div class="card" style="width: 100%; max-width: 1040px;">
+                <h2>3. Deep Dive Correlation: Bad Review Share (%) vs. Feedback Detail Depth (Avg Word Count)</h2>
+                <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div id="scatter-chart"></div>
+                    <div style="max-width: 420px; font-size: 13px; line-height: 1.6; background: #f9fbfd; padding: 15px; border-radius: 6px; border-left: 4px solid #e74c3c;">
+                        <strong style="color: #c0392b;">Key Storytelling Insight:</strong><br/>
+                        <ul>
+                            <li><strong>ความสัมพันธ์ของขนาดข้อความ:</strong> เมื่อผู้ใช้ให้ 1-2 ดาว ความยาวรีวิวเฉลี่ยจะสูงถึง <strong>15-20 คำ</strong> (เทียบกับ 5 ดาวที่เฉลี่ยเพียง 7 คำ) สะท้อนว่าผู้ใช้ที่เจอความไม่พึงพอใจจะพิมพ์อธิบายปัญหาละเอียดกว่า</li>
+                            <li><strong>ช่วงวิกฤตระบบ:</strong> ในเดือนที่มีสัดส่วน 1-2 ดาวสูงเกิน 9% (เช่น มิ.ย. 2024 และช่วงปี 2023) จุด Bubble จะเป็นสีแดง แสดงถึงช่วงที่ผู้ใช้พิมพ์คอมเพลนปัญหาระบบอย่างหนักแน่น</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="d3_chart.js"></script>
+</body>
+</html>
